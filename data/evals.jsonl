@@ -1,0 +1,23 @@
+{"id": "q01", "kind": "single", "question": "What is the API rate limit on the Team plan?", "relevant_docs": ["rate-limits"], "facts": ["600"]}
+{"id": "q02", "kind": "single", "question": "How many events can one batch request contain?", "relevant_docs": ["ingestion-api"], "facts": ["500", "1 MB"]}
+{"id": "q03", "kind": "single", "question": "How long does Beacon keep raw events on the Free plan?", "relevant_docs": ["data-retention", "plans-and-pricing"], "facts": ["30 days"]}
+{"id": "q04", "kind": "single", "question": "Which header do I read to know how long to wait after a 429?", "relevant_docs": ["rate-limits", "troubleshooting", "error-codes"], "facts": ["Retry-After"]}
+{"id": "q05", "kind": "single", "question": "How do I verify that a webhook really came from Beacon?", "relevant_docs": ["webhooks", "troubleshooting"], "facts": ["HMAC", "Beacon-Signature"]}
+{"id": "q06", "kind": "single", "question": "What does error code BCN-2002 mean?", "relevant_docs": ["error-codes", "authentication", "troubleshooting"], "facts": ["scope"]}
+{"id": "q07", "kind": "single", "question": "What happens to an API key that hasn't been used for a long time?", "relevant_docs": ["authentication"], "facts": ["90 days"]}
+{"id": "q08", "kind": "single", "question": "What file format do data exports use?", "relevant_docs": ["exports", "changelog"], "facts": ["Parquet"]}
+{"id": "q09", "kind": "single", "question": "When do scheduled exports run?", "relevant_docs": ["exports"], "facts": ["02:00 UTC"]}
+{"id": "q10", "kind": "single", "question": "How much does the Team plan cost?", "relevant_docs": ["plans-and-pricing"], "facts": ["$49", "3 seats"]}
+{"id": "q11", "kind": "single", "question": "Can I move my workspace from the US region to the EU region?", "relevant_docs": ["security-and-compliance", "plans-and-pricing"], "facts": ["Enterprise"]}
+{"id": "q12", "kind": "single", "question": "How often are alert conditions checked on the Team plan?", "relevant_docs": ["alerts"], "facts": ["every minute"]}
+{"id": "q13", "kind": "single", "question": "How many times does Beacon retry a failed webhook delivery?", "relevant_docs": ["webhooks", "changelog"], "facts": ["8"]}
+{"id": "q14", "kind": "single", "question": "When will API v2 be shut down?", "relevant_docs": ["changelog"], "facts": ["2026-12-31"]}
+{"id": "q15", "kind": "multi", "question": "My Team workspace is getting 429 errors when sending events one at a time. What's my limit, and what should I change in my client?", "relevant_docs": ["rate-limits", "troubleshooting", "ingestion-api"], "facts": ["600", "batch"]}
+{"id": "q16", "kind": "multi", "question": "We're on Enterprise and use Okta. Can we force everyone to sign in through it, and what role do new users get?", "relevant_docs": ["sso-and-roles"], "facts": ["Enforce SSO", "Viewer"]}
+{"id": "q17", "kind": "multi", "question": "A user asked us to delete all their data under GDPR. Which API call do I make, what key scope does it need, and how long does it take?", "relevant_docs": ["data-retention"], "facts": ["DELETE /v3/users", "admin", "30 days"]}
+{"id": "q18", "kind": "multi", "question": "If my Free workspace runs out of its monthly events, what error do I get and what are my options?", "relevant_docs": ["plans-and-pricing", "billing", "error-codes"], "facts": ["BCN-4292", "upgrade"]}
+{"id": "q19", "kind": "multi", "question": "I sent events with a timestamp from last week and they never appeared. Why, and how can I load them?", "relevant_docs": ["ingestion-api", "troubleshooting", "error-codes"], "facts": ["72 hours", "backfill"]}
+{"id": "q20", "kind": "unanswerable", "question": "Who is the CEO of Lumen Analytics?", "relevant_docs": [], "facts": []}
+{"id": "q21", "kind": "unanswerable", "question": "What was Lumen Analytics' revenue last year?", "relevant_docs": [], "facts": []}
+{"id": "q22", "kind": "unanswerable", "question": "Where is Lumen Analytics' head office?", "relevant_docs": [], "facts": []}
+{"id": "q23", "kind": "chitchat", "question": "Hi! Thanks for the help earlier.", "relevant_docs": [], "facts": []}

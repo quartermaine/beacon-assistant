@@ -1,0 +1,36 @@
+[project]
+name = "beacon"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "quartermaine"}
+]
+requires-python = ">=3.12"
+dependencies = [
+    "chromadb>=1.5.9",
+    "fastembed>=0.9.1",
+    "markdown-it-py>=4,<5",
+    "pydantic-settings>=2.16.3",
+    "rank-bm25>=0.2.2",
+]
+
+[project.scripts]
+beacon = "beacon:main"
+
+[build-system]
+requires = ["uv_build>=0.12.19,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"] # ruff's defaults + import order, likely bugs, modern syntax
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

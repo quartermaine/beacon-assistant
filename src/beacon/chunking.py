@@ -1,0 +1,82 @@
+"""The Chunk type, and Markdown docs -> Chunks."""
+
+from pathlib import Path
+
+from markdown_it import MarkdownIt
+from pydantic import BaseModel, ConfigDict, Field
+
+
+class Chunk(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    id: str = Field(min_length=1)
+    doc_id: str = Field(min_length=1)
+    heading: str = Field(min_length=1)
+    text: str = Field(min_length=1)
+
+
+class Heading(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    level: int = Field(ge=1, le=6)
+    title: str = Field(min_length=1)
+    start_line: int
+    end_line: int
+
+
+def load_docs(folder: str | Path) -> dict[str, str]:
+    """{doc_id: markdown text} for every .md file in folder."""
+    return {
+        p.stem: p.read_text(encoding="utf-8") for p in sorted(Path(folder).glob("*.md"))
+    }
+
+
+def find_headings(text: str) -> list[Heading]:
+    headings = []
+    tokens = MarkdownIt().enable("table").parse(text)
+
+    for i, tok in enumerate(tokens):
+        if tok.type == "heading_open":
+            level = int(tok.tag[1])
+            title = tokens[i + 1].content
+            start, end = tok.map
+            headings.append(
+                Heading(level=level, title=title, start_line=start, end_line=end)
+            )
+
+    return headings
+
+
+def chunk_markdown(doc_id: str, text: str) -> list[Chunk]:
+
+    headings = find_headings(text)
+    lines = text.splitlines()
+
+    path = []
+    chunks = []
+
+    for i, heading in enumerate(headings):
+        path = path[: heading.level - 1] + [heading.title]
+
+        if i + 1 < len(headings):
+            end = headings[i + 1].start_line
+        else:
+            end = len(lines)
+
+        body = lines[heading.end_line : end]
+        body = "\n".join(body).strip()
+        heading_path = " > ".join(path)
+
+        if not body:
+            continue
+
+        chunks.append(
+            Chunk(
+                id=f"{doc_id}#{len(chunks)}",
+                doc_id=doc_id,
+                heading=heading_path,
+                text=heading_path + "\n\n" + body,
+            )
+        )
+
+    return chunks
