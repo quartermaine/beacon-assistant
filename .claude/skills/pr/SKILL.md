@@ -20,7 +20,7 @@ Arguments: $ARGUMENTS (`--base <branch>`, default `main`; `--draft`). Run from t
 1. **Check.** Run `git fetch origin`. Stop and explain if the branch is the base branch, has uncommitted changes, has no commits beyond `origin/<base>`, or already has an open PR.
 2. **Verify.** Run `uv run ruff check`, `uv run ruff format --check` and `uv run pytest -q`. Stop on failure.
 3. **Read** the commits and the diff against `origin/<base>`. Warn if the PR mixes unrelated changes or is too large to review easily.
-4. **Draft.** Title: `<type>(<scope>): <description>`, for example `feat(store): add Chroma store`. Body: `.github/pull_request_template.md`, without its comments. Use only facts from the diff and the commands you ran, and ask for the "why" if it is unclear. Tick only what you verified; the user ticks "I read the whole diff". End with `🤖 Generated with [Claude Code](https://claude.com/claude-code)`.
+4. **Draft.** Title: `<type>(<scope>): <description>`, for example `feat(store): add Chroma store`. Body: `.github/pull_request_template.md`, without its comments. Explain what changed and why; do not mention `docs/ROADMAP.md` updates or formatting-only changes. Use only facts from the diff and the commands you ran, and ask for the "why" if it is unclear. Tick only what you verified; the user ticks "I read the whole diff". End with `🤖 Generated with [Claude Code](https://claude.com/claude-code)`.
 5. **Confirm.** Show the title, body and labels, and wait for approval.
 6. **Create.** Make sure the labels exist, then:
    ```bash
