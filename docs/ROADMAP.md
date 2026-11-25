@@ -7,7 +7,7 @@ One branch and one pull request per feature.
 - [X] Settings and Markdown chunking
 - [X] CI: lint and tests on every pull request
 - [X] Chroma store (Docker), with tests that run without Docker
-- [ ] Ingestion job: repeatable, removes outdated chunks
+- [X] Ingestion job: repeatable, removes outdated chunks
 - [ ] Hybrid retriever: BM25 + vectors + rerank
 - [ ] Retrieval evals: hit@1, hit@5, MRR
 
