@@ -1,9 +1,11 @@
 """Vector store for document chunks. This is the only module that imports chromadb."""
 
+import chromadb
 from chromadb.api import ClientAPI
 from pydantic import BaseModel, ConfigDict
 
 from beacon.chunking import Chunk
+from beacon.config import Settings
 
 
 class SearchHit(BaseModel):
@@ -42,7 +44,7 @@ class Store:
 
         if embed_model != embedding_model:
             raise ValueError(
-                f"Collection {collection} was built with {embedding_model}, but EMBED_MODEL is {embed_model}"
+                f"Collection {collection} was built with {embedding_model}, but embed_model is {embed_model}"
             )
 
     def count(self) -> int:
@@ -60,7 +62,6 @@ class Store:
     def upsert(self, chunks: list[Chunk], vectors: list[list[float]]) -> None:
         """Add chunks, replacing those with the same id. vectors[i] belongs to chunks[i]."""
 
-        # Insert new chunks or update existing ones
         self._collection.upsert(
             ids=[c.id for c in chunks],
             embeddings=vectors,
@@ -106,6 +107,16 @@ class Store:
                 strict=True,
             )
         ]
+
+
+def connect(settings: Settings) -> Store:
+    """Open the store on the Chroma server from the settings."""
+
+    client = chromadb.HttpClient(host=settings.chroma_host, port=settings.chroma_port)
+
+    return Store(
+        client=client, collection=settings.collection, embed_model=settings.embed_model
+    )
 
 
 def _to_chunk(chunk_id: str, text: str, metadata: dict) -> Chunk:
