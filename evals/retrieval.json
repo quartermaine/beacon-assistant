@@ -1,0 +1,32 @@
+{
+  "embed_model": "BAAI/bge-small-en-v1.5",
+  "rerank_model": "Xenova/ms-marco-MiniLM-L-6-v2",
+  "reports": [
+    {
+      "mode": "keyword",
+      "questions": 19,
+      "hit_at_1": 0.8421052631578947,
+      "hit_at_5": 0.9473684210526315,
+      "mrr": 0.8947368421052632,
+      "misses": [
+        "q10"
+      ]
+    },
+    {
+      "mode": "vector",
+      "questions": 19,
+      "hit_at_1": 0.8947368421052632,
+      "hit_at_5": 1.0,
+      "mrr": 0.9385964912280701,
+      "misses": []
+    },
+    {
+      "mode": "full",
+      "questions": 19,
+      "hit_at_1": 0.9473684210526315,
+      "hit_at_5": 1.0,
+      "mrr": 0.9736842105263158,
+      "misses": []
+    }
+  ]
+}
