@@ -7,26 +7,9 @@ temporary local Chroma database, so Docker is not needed.
 
 import chromadb
 import pytest
-from fastembed.rerank.cross_encoder import TextCrossEncoder
 
 from beacon.retriever import Retriever
 from beacon.store import Store
-
-
-@pytest.fixture(scope="module")
-def retriever(tmp_path_factory, settings, embedder, chunks, vectors) -> Retriever:
-    """Return a retriever over a store with all the Beacon docs.
-
-    It is created once for the whole file, because loading the reranker is slow.
-    """
-
-    client = chromadb.PersistentClient(path=str(tmp_path_factory.mktemp("chroma")))
-
-    store = Store(client, "beacon", settings.embed_model)
-
-    store.upsert(chunks, vectors)
-
-    return Retriever(store, embedder, TextCrossEncoder(settings.rerank_model))
 
 
 def test_an_error_code_is_found_by_its_exact_name(retriever):
