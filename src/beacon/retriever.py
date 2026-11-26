@@ -79,14 +79,18 @@ class Retriever:
         self._bm25 = BM25Okapi(corpus=[tokenize(chunk.text) for chunk in chunks])
 
     def keyword_search(self, question: str, k: int) -> list[Chunk]:
-        """Return up to k chunks that best match the words of the question, best first."""
+        """Return up to k chunks that best match the words of the question, best first.
+
+        Only chunks that share at least one word with the question are returned, so
+        the result can be shorter than k, or empty.
+        """
         scores = self._bm25.get_scores(tokenize(question))
 
         pairs = zip(scores, self._chunks.values(), strict=True)
 
         sorted_pairs = sorted(pairs, key=lambda pair: pair[0], reverse=True)
 
-        return [chunk for score, chunk in sorted_pairs[:k]]
+        return [chunk for score, chunk in sorted_pairs[:k] if score > 0]
 
     def vector_search(self, question: str, k: int) -> list[Chunk]:
         """Return the k chunks closest in meaning to the question, best first."""
