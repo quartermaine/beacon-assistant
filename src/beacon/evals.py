@@ -147,7 +147,7 @@ def main() -> None:
         "reports": [r.model_dump() for r in reports],
     }
     RESULTS_PATH.parent.mkdir(exist_ok=True)
-    RESULTS_PATH.write_text(json.dumps(results, indent=2))
+    RESULTS_PATH.write_text(json.dumps(results, indent=2) + "\n")
 
 
 if __name__ == "__main__":
