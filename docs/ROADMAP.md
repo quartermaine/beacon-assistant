@@ -9,7 +9,7 @@ One branch and one pull request per feature.
 - [X] Chroma store (Docker), with tests that run without Docker
 - [X] Ingestion job: repeatable, removes outdated chunks
 - [X] Hybrid retriever: BM25 + vectors + rerank
-- [ ] Retrieval evals: hit@1, hit@5, MRR
+- [X] Retrieval evals: hit@1, hit@5, MRR
 
 ## Later
 
