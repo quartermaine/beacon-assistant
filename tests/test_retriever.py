@@ -101,3 +101,16 @@ def test_an_empty_store_is_a_clear_error(tmp_path, settings, embedder):
 
     with pytest.raises(ValueError):
         Retriever(store, embedder, reranker=None)
+
+
+def test_keyword_search_ignores_chunks_without_any_matching_word(retriever):
+    """Keyword search must not return chunks that share no word with the question.
+
+    Otherwise BM25 returns the first chunks of the store with a score of 0, and the
+    full search treats them as matches.
+    """
+    question = "xyzzy"
+
+    chunks = retriever.keyword_search(question=question, k=3)
+
+    assert chunks == []
