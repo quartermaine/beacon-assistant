@@ -9,7 +9,7 @@ from beacon.config import Settings
 
 
 class SearchHit(BaseModel):
-    """A chunk found by a search, with its cosine similarity. A higher score is better."""
+    """A chunk found by a search, with its score. A higher score is better."""
 
     model_config = ConfigDict(frozen=True, extra="forbid")
 
