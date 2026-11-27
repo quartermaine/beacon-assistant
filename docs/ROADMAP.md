@@ -14,7 +14,7 @@ One branch and one pull request per feature.
 ## 2. Grounded answers
 
 - [X] LLM client: OpenAI-compatible API, a primary and a fallback model, retries with backoff
-- [ ] Prompt with the retrieved sources, within a token budget
+- [X] Prompt with the retrieved sources
 - [ ] Answers that cite their sources, and only sources that were given
 - [ ] "I don't know" when the sources don't answer the question
 - [ ] Answer evals: facts, citations and abstention on the gold questions

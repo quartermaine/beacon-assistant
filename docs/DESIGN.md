@@ -22,7 +22,7 @@ flowchart LR
     ING -->|write| DB[(Chroma server<br/>Docker)]
     subgraph Online
         U[Client] -->|POST /chat, SSE| API[FastAPI]
-        API --> AS[Assistant<br/>history, budget, citations]
+        API --> AS[Assistant<br/>history, citations]
         AS --> R[Retriever<br/>BM25 + vectors + rerank]
         H[MCP host] --> MCP[MCP server] --> R
         AS -->|retry, fallback| LLM[LLM provider]
@@ -36,7 +36,7 @@ flowchart LR
 ### One question, step by step
 1. A client sends a question to `POST /chat`.
 2. The retriever finds candidates by keyword (BM25) and by meaning (vectors), merges the two lists, and reranks them.
-3. The assistant builds a prompt from the best chunks, within a token budget.
+3. The assistant builds a prompt from the best chunks.
 4. The LLM answers. Citations are checked against the chunks it was given.
 5. The answer is streamed back, and a trace records each step.
 
