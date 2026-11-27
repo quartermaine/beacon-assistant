@@ -4,16 +4,16 @@ One branch and one pull request per feature.
 
 ## 1. Retrieval
 
-- [x] Settings and Markdown chunking
-- [x] CI: lint and tests on every pull request
-- [x] Chroma store (Docker), with tests that run without Docker
-- [x] Ingestion job: repeatable, removes outdated chunks
-- [x] Hybrid retriever: BM25 + vectors + rerank
-- [x] Retrieval evals: hit@1, hit@5, MRR
+- [X] Settings and Markdown chunking
+- [X] CI: lint and tests on every pull request
+- [X] Chroma store (Docker), with tests that run without Docker
+- [X] Ingestion job: repeatable, removes outdated chunks
+- [X] Hybrid retriever: BM25 + vectors + rerank
+- [X] Retrieval evals: hit@1, hit@5, MRR
 
 ## 2. Grounded answers
 
-- [ ] LLM client: OpenAI-compatible API, a primary and a fallback model, retries with backoff
+- [X] LLM client: OpenAI-compatible API, a primary and a fallback model, retries with backoff
 - [ ] Prompt with the retrieved sources, within a token budget
 - [ ] Answers that cite their sources, and only sources that were given
 - [ ] "I don't know" when the sources don't answer the question
