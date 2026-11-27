@@ -29,7 +29,7 @@ class LLMResult(BaseModel):
     text: str
     model: str
     input_tokens: int
-    output_tokens: int
+    output_tokens: int  # billed output, including hidden reasoning tokens
     latency_s: float
 
 
@@ -156,7 +156,9 @@ class LLM:
                     latency = time.perf_counter() - start
                     usage = r.usage
                     tin = usage.prompt_tokens if usage else 0
-                    tout = usage.total_tokens - tin if usage else 0
+                    tout = (
+                        usage.total_tokens - tin if usage else 0
+                    )  # Gemini leaves thinking tokens out of completion_tokens, but bills them.
                     return LLMResult(
                         text=r.choices[0].message.content or "",
                         model=model,
