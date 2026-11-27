@@ -11,6 +11,7 @@ dependencies = [
     "chromadb>=1.5.9",
     "fastembed>=0.9.1",
     "markdown-it-py>=4,<5",
+    "openai>=2",
     "pydantic-settings>=2.16.3",
     "rank-bm25>=0.2.2",
 ]
@@ -34,3 +35,4 @@ select = ["E4", "E7", "E9", "F", "I", "B", "UP"] # ruff's defaults + import orde
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["live: calls a real LLM provider (skipped when its key is not set)"]
