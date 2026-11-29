@@ -15,14 +15,21 @@ One branch and one pull request per feature.
 
 - [X] LLM client: OpenAI-compatible API, a primary and a fallback model, retries with backoff
 - [X] Prompt with the retrieved sources
-- [ ] Answers that cite their sources, and only sources that were given
-- [ ] "I don't know" when the sources don't answer the question
+- [X] Answers: retrieve, prompt, call the LLM, keep only citations to the given sources, and "I don't know" when the sources don't answer
 - [ ] Answer evals: facts, citations and abstention on the gold questions
-- [ ] Tracing with Phoenix: retrieval, prompt and LLM call per question
+- [ ] Tracing with Phoenix: retrieval, prompt and LLM call per question, for the app and the eval runs
 
-## Later
+## 3. Ship (v1)
 
-3. **Conversations:** follow-ups and history
-4. **MCP:** search as tools for AI hosts
-5. **Evals and guardrails:** quality checks, injection tests
-6. **Ship:** streaming API, fallbacks, caching, Docker
+- [ ] API: FastAPI `POST /chat`, with streaming
+- [ ] Docker: one `docker compose up` runs the API and Chroma; final README; repo goes public
+
+## Next version (v2)
+
+- Conversations: follow-up questions and history
+- MCP: search as tools for AI hosts
+
+## Future work
+
+- Guardrails: prompt-injection tests
+- Response caching

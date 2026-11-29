@@ -40,13 +40,6 @@ def dead_settings(settings) -> Settings:
     return settings.model_copy(update={"ollama_base_url": "http://127.0.0.1:9/v1"})
 
 
-@pytest.fixture
-def needs_keys(settings):
-    """Skip the test if the keys for the primary and fallback models are missing."""
-    if not settings.gemini_api_key or not settings.openrouter_api_key:
-        pytest.skip("GEMINI_API_KEY and OPENROUTER_API_KEY are not set")
-
-
 def test_a_spec_without_a_known_provider_is_rejected(settings):
     """A wrong model spec must fail at startup with a clear error.
 

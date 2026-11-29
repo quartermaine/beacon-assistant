@@ -17,6 +17,13 @@ def settings() -> Settings:
 
 
 @pytest.fixture(scope="session")
+def needs_keys(settings):
+    """Skip the test if the keys for the primary and fallback models are missing."""
+    if not settings.gemini_api_key or not settings.openrouter_api_key:
+        pytest.skip("GEMINI_API_KEY and OPENROUTER_API_KEY are not set")
+
+
+@pytest.fixture(scope="session")
 def embedder(settings) -> TextEmbedding:
     return TextEmbedding(settings.embed_model)
 

@@ -80,4 +80,4 @@ The quality gates use 23 gold questions: 19 answerable, 3 unanswerable and 1 sma
 ## Known risks
 - **Small corpus and eval set:** scores can change by chance. Compare individual questions, not only averages.
 - **Free LLM tiers:** rate limits. Use retries, a fallback model and small eval runs.
-- **Prompt injection through docs or questions:** treat sources as untrusted; tested in milestone 5.
+- **Prompt injection through docs or questions:** treat sources as untrusted; injection tests are future work (see the roadmap).
