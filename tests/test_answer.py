@@ -57,10 +57,11 @@ def test_the_no_answer_reply_is_recognised_loosely():
 
 
 @pytest.fixture(scope="module")
-def assistant(settings, retriever) -> Assistant:
+def assistant(needs_keys, settings, retriever) -> Assistant:
     """Return an assistant over the test store, with the real models in .env.
 
-    It is created once for this file, so the live tests share the clients.
+    It is created once for this file, so the live tests share the clients. It asks
+    for `needs_keys` first, so the tests are skipped, not broken, without the keys.
     """
     return Assistant(retriever, LLM(settings), settings.k)
 
