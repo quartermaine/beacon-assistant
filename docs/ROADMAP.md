@@ -15,7 +15,7 @@ One branch and one pull request per feature.
 
 - [X] LLM client: OpenAI-compatible API, a primary and a fallback model, retries with backoff
 - [X] Prompt with the retrieved sources
-- [ ] Answers: retrieve, prompt, call the LLM, keep only citations to the given sources, and "I don't know" when the sources don't answer
+- [X] Answers: retrieve, prompt, call the LLM, keep only citations to the given sources, and "I don't know" when the sources don't answer
 - [ ] Answer evals: facts, citations and abstention on the gold questions
 - [ ] Tracing with Phoenix: retrieval, prompt and LLM call per question, for the app and the eval runs
 
