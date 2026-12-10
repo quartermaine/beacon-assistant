@@ -34,6 +34,9 @@ class Settings(BaseSettings):
     llm_fallback: str | None = None
     ollama_base_url: str = "http://localhost:11434/v1"
 
+    # Phoenix, for traces, like "http://localhost:6006". Tracing is off when unset.
+    phoenix_url: str | None = None
+
     # Keys use the providers' usual names, without the BEACON_ prefix.
     gemini_api_key: SecretStr | None = Field(default=None, alias="GEMINI_API_KEY")
     openrouter_api_key: SecretStr | None = Field(

@@ -26,6 +26,7 @@ from pydantic import BaseModel
 from beacon.answer import Answer, load_assistant
 from beacon.config import ROOT, Settings
 from beacon.evals import EvalQuestion
+from beacon.tracing import setup_tracing
 
 RESULTS_PATH = ROOT / "evals" / "answers.json"
 
@@ -155,6 +156,8 @@ def main() -> None:
     can be read there, and runs before and after a change can be compared.
     """
     settings = Settings()
+    tracing = setup_tracing(settings)
+    print(f"tracing: {'on' if tracing else 'off'}")
     assistant = load_assistant(settings)
     questions = load_all_questions(settings.evals_path)
 
