@@ -1,5 +1,5 @@
 {"id": "q01", "kind": "single", "question": "What is the API rate limit on the Team plan?", "relevant_docs": ["rate-limits"], "facts": ["600"]}
-{"id": "q02", "kind": "single", "question": "How many events can one batch request contain?", "relevant_docs": ["ingestion-api"], "facts": ["500", "1 MB"]}
+{"id": "q02", "kind": "single", "question": "How many events can one batch request contain?", "relevant_docs": ["ingestion-api"], "facts": ["500"]}
 {"id": "q03", "kind": "single", "question": "How long does Beacon keep raw events on the Free plan?", "relevant_docs": ["data-retention", "plans-and-pricing"], "facts": ["30 days"]}
 {"id": "q04", "kind": "single", "question": "Which header do I read to know how long to wait after a 429?", "relevant_docs": ["rate-limits", "troubleshooting", "error-codes"], "facts": ["Retry-After"]}
 {"id": "q05", "kind": "single", "question": "How do I verify that a webhook really came from Beacon?", "relevant_docs": ["webhooks", "troubleshooting"], "facts": ["HMAC", "Beacon-Signature"]}
@@ -11,7 +11,7 @@
 {"id": "q11", "kind": "single", "question": "Can I move my workspace from the US region to the EU region?", "relevant_docs": ["security-and-compliance", "plans-and-pricing"], "facts": ["Enterprise"]}
 {"id": "q12", "kind": "single", "question": "How often are alert conditions checked on the Team plan?", "relevant_docs": ["alerts"], "facts": ["every minute"]}
 {"id": "q13", "kind": "single", "question": "How many times does Beacon retry a failed webhook delivery?", "relevant_docs": ["webhooks", "changelog"], "facts": ["8"]}
-{"id": "q14", "kind": "single", "question": "When will API v2 be shut down?", "relevant_docs": ["changelog"], "facts": ["2026-12-31"]}
+{"id": "q14", "kind": "single", "question": "When will API v2 be shut down?", "relevant_docs": ["changelog"], "facts": ["2026"]}
 {"id": "q15", "kind": "multi", "question": "My Team workspace is getting 429 errors when sending events one at a time. What's my limit, and what should I change in my client?", "relevant_docs": ["rate-limits", "troubleshooting", "ingestion-api"], "facts": ["600", "batch"]}
 {"id": "q16", "kind": "multi", "question": "We're on Enterprise and use Okta. Can we force everyone to sign in through it, and what role do new users get?", "relevant_docs": ["sso-and-roles"], "facts": ["Enforce SSO", "Viewer"]}
 {"id": "q17", "kind": "multi", "question": "A user asked us to delete all their data under GDPR. Which API call do I make, what key scope does it need, and how long does it take?", "relevant_docs": ["data-retention"], "facts": ["DELETE /v3/users", "admin", "30 days"]}

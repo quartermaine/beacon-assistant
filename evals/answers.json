@@ -1,0 +1,361 @@
+{
+  "llm_primary": "gemini:gemini-3.5-flash-lite",
+  "llm_fallback": "openrouter:nvidia/nemotron-3.5-lightning:free",
+  "report": {
+    "questions": 23,
+    "facts": 0.9473684210526315,
+    "citations": 0.9473684210526315,
+    "abstention": 1.0,
+    "false_abstentions": 0.05263157894736842,
+    "tokens": 17710,
+    "failures": [
+      "q15"
+    ]
+  },
+  "results": [
+    {
+      "id": "q01",
+      "answerable": true,
+      "abstained": false,
+      "facts_found": 1.0,
+      "cites_relevant": true,
+      "correct": true,
+      "answer": "The API rate limit on the Team plan is 600 requests per minute [changelog#0] [rate-limits#1].",
+      "citations": [
+        "changelog#0",
+        "rate-limits#1"
+      ],
+      "tokens": 621,
+      "latency_s": 1.4857449009996344,
+      "raw_answer": "The API rate limit on the Team plan is 600 requests per minute [changelog#0] [rate-limits#1]."
+    },
+    {
+      "id": "q02",
+      "answerable": true,
+      "abstained": false,
+      "facts_found": 1.0,
+      "cites_relevant": true,
+      "correct": true,
+      "answer": "One batch request can contain at most 500 events [ingestion-api#2] [rate-limits#5].",
+      "citations": [
+        "ingestion-api#2",
+        "rate-limits#5"
+      ],
+      "tokens": 679,
+      "latency_s": 0.7024509080001735,
+      "raw_answer": "One batch request can contain at most 500 events [ingestion-api#2] [rate-limits#5]."
+    },
+    {
+      "id": "q03",
+      "answerable": true,
+      "abstained": false,
+      "facts_found": 1.0,
+      "cites_relevant": true,
+      "correct": true,
+      "answer": "Beacon keeps raw events for 30 days on the Free plan [data-retention#0].",
+      "citations": [
+        "data-retention#0"
+      ],
+      "tokens": 668,
+      "latency_s": 0.7730241559984279,
+      "raw_answer": "Beacon keeps raw events for 30 days on the Free plan [data-retention#0]."
+    },
+    {
+      "id": "q04",
+      "answerable": true,
+      "abstained": false,
+      "facts_found": 1.0,
+      "cites_relevant": true,
+      "correct": true,
+      "answer": "You should read the `Retry-After` header to see how long to wait [troubleshooting#2] [rate-limits#4].",
+      "citations": [
+        "troubleshooting#2",
+        "rate-limits#4"
+      ],
+      "tokens": 1056,
+      "latency_s": 0.9997791789992334,
+      "raw_answer": "You should read the `Retry-After` header to see how long to wait [troubleshooting#2] [rate-limits#4]."
+    },
+    {
+      "id": "q05",
+      "answerable": true,
+      "abstained": false,
+      "facts_found": 1.0,
+      "cites_relevant": true,
+      "correct": true,
+      "answer": "To verify that a webhook came from Beacon, follow these steps:\n\n1. Take the timestamp `t` from the `Beacon-Signature` header and the **raw** request body [webhooks#3].\n2. Compute an HMAC-SHA256 of the string `t.body` using your endpoint's signing secret [webhooks#3].\n3. Compare your result with the `v1` value from the header using a constant-time comparison [webhooks#3].\n4. Reject the delivery if the timestamp `t` is more than 5 minutes old [webhooks#3].",
+      "citations": [
+        "webhooks#3"
+      ],
+      "tokens": 840,
+      "latency_s": 1.0570238820000668,
+      "raw_answer": "To verify that a webhook came from Beacon, follow these steps:\n\n1. Take the timestamp `t` from the `Beacon-Signature` header and the **raw** request body [webhooks#3].\n2. Compute an HMAC-SHA256 of the string `t.body` using your endpoint's signing secret [webhooks#3].\n3. Compare your result with the `v1` value from the header using a constant-time comparison [webhooks#3].\n4. Reject the delivery if the timestamp `t` is more than 5 minutes old [webhooks#3]."
+    },
+    {
+      "id": "q06",
+      "answerable": true,
+      "abstained": false,
+      "facts_found": 1.0,
+      "cites_relevant": true,
+      "correct": true,
+      "answer": "Error code `BCN-2002` means that the API key lacks the required scope [error-codes#1] [authentication#2].",
+      "citations": [
+        "error-codes#1",
+        "authentication#2"
+      ],
+      "tokens": 1069,
+      "latency_s": 0.4790179840001656,
+      "raw_answer": "Error code `BCN-2002` means that the API key lacks the required scope [error-codes#1] [authentication#2]."
+    },
+    {
+      "id": "q07",
+      "answerable": true,
+      "abstained": false,
+      "facts_found": 1.0,
+      "cites_relevant": true,
+      "correct": true,
+      "answer": "A key that has not been used for 90 days is disabled automatically [authentication#5]. Requests with a disabled key fail with `401 Unauthorized` and error code `BCN-2003` [authentication#5]. Beacon emails the workspace admins 14 days before disabling a key [authentication#5], and an admin can re-enable it from the console [authentication#5].",
+      "citations": [
+        "authentication#5"
+      ],
+      "tokens": 774,
+      "latency_s": 1.0296928439984185,
+      "raw_answer": "A key that has not been used for 90 days is disabled automatically [authentication#5]. Requests with a disabled key fail with `401 Unauthorized` and error code `BCN-2003` [authentication#5]. Beacon emails the workspace admins 14 days before disabling a key [authentication#5], and an admin can re-enable it from the console [authentication#5]."
+    },
+    {
+      "id": "q08",
+      "answerable": true,
+      "abstained": false,
+      "facts_found": 1.0,
+      "cites_relevant": true,
+      "correct": true,
+      "answer": "Data exports use the Parquet file format [exports#2].",
+      "citations": [
+        "exports#2"
+      ],
+      "tokens": 479,
+      "latency_s": 0.6529721560000326,
+      "raw_answer": "Data exports use the Parquet file format [exports#2]."
+    },
+    {
+      "id": "q09",
+      "answerable": true,
+      "abstained": false,
+      "facts_found": 1.0,
+      "cites_relevant": true,
+      "correct": true,
+      "answer": "Scheduled exports run once a day at 02:00 UTC and export the previous day's events [exports#3].",
+      "citations": [
+        "exports#3"
+      ],
+      "tokens": 597,
+      "latency_s": 1.1259688659993117,
+      "raw_answer": "Scheduled exports run once a day at 02:00 UTC and export the previous day's events [exports#3]."
+    },
+    {
+      "id": "q10",
+      "answerable": true,
+      "abstained": false,
+      "facts_found": 1.0,
+      "cites_relevant": true,
+      "correct": true,
+      "answer": "The Team plan costs $49 per seat per month, with a minimum of 3 seats [plans-and-pricing#2].",
+      "citations": [
+        "plans-and-pricing#2"
+      ],
+      "tokens": 669,
+      "latency_s": 0.5659544800000731,
+      "raw_answer": "The Team plan costs $49 per seat per month, with a minimum of 3 seats [plans-and-pricing#2]."
+    },
+    {
+      "id": "q11",
+      "answerable": true,
+      "abstained": false,
+      "facts_found": 1.0,
+      "cites_relevant": true,
+      "correct": true,
+      "answer": "Enterprise customers can ask support to migrate a workspace to the other region [security-and-compliance#1]. This is not available on Free or Team plans [security-and-compliance#1].",
+      "citations": [
+        "security-and-compliance#1"
+      ],
+      "tokens": 650,
+      "latency_s": 0.6056480059996829,
+      "raw_answer": "Enterprise customers can ask support to migrate a workspace to the other region [security-and-compliance#1]. This is not available on Free or Team plans [security-and-compliance#1]."
+    },
+    {
+      "id": "q12",
+      "answerable": true,
+      "abstained": false,
+      "facts_found": 1.0,
+      "cites_relevant": true,
+      "correct": true,
+      "answer": "Alert conditions are evaluated every minute on Team [alerts#2].",
+      "citations": [
+        "alerts#2"
+      ],
+      "tokens": 508,
+      "latency_s": 0.6520709110009193,
+      "raw_answer": "Alert conditions are evaluated every minute on Team [alerts#2]."
+    },
+    {
+      "id": "q13",
+      "answerable": true,
+      "abstained": false,
+      "facts_found": 1.0,
+      "cites_relevant": true,
+      "correct": true,
+      "answer": "Beacon retries failed webhook deliveries up to 8 times [webhooks#4] [changelog#0].",
+      "citations": [
+        "webhooks#4",
+        "changelog#0"
+      ],
+      "tokens": 822,
+      "latency_s": 0.7926337659991987,
+      "raw_answer": "Beacon retries failed webhook deliveries up to 8 times [webhooks#4] [changelog#0]."
+    },
+    {
+      "id": "q14",
+      "answerable": true,
+      "abstained": false,
+      "facts_found": 1.0,
+      "cites_relevant": true,
+      "correct": true,
+      "answer": "API v2 will be shut down on December 31, 2026 [changelog#2].",
+      "citations": [
+        "changelog#2"
+      ],
+      "tokens": 597,
+      "latency_s": 0.6576543339997443,
+      "raw_answer": "API v2 will be shut down on December 31, 2026 [changelog#2]."
+    },
+    {
+      "id": "q15",
+      "answerable": true,
+      "abstained": true,
+      "facts_found": 0.0,
+      "cites_relevant": false,
+      "correct": false,
+      "answer": "I don't know based on the Beacon docs.",
+      "citations": [],
+      "tokens": 1090,
+      "latency_s": 0.6127313090000825,
+      "raw_answer": "I don't know based on the Beacon docs."
+    },
+    {
+      "id": "q16",
+      "answerable": true,
+      "abstained": false,
+      "facts_found": 1.0,
+      "cites_relevant": true,
+      "correct": true,
+      "answer": "Yes, an owner can enforce SSO so members cannot sign in with a password [sso-and-roles#1]. When users sign in for the first time with SAML or OIDC, they are automatically created with the default role of **Viewer** [sso-and-roles#2].",
+      "citations": [
+        "sso-and-roles#1",
+        "sso-and-roles#2"
+      ],
+      "tokens": 613,
+      "latency_s": 0.7458744270006719,
+      "raw_answer": "Yes, an owner can enforce SSO so members cannot sign in with a password [sso-and-roles#1]. When users sign in for the first time with SAML or OIDC, they are automatically created with the default role of **Viewer** [sso-and-roles#2]."
+    },
+    {
+      "id": "q17",
+      "answerable": true,
+      "abstained": false,
+      "facts_found": 1.0,
+      "cites_relevant": true,
+      "correct": true,
+      "answer": "To honor a user deletion request, call `DELETE /v3/users/{distinct_id}` [data-retention#1]. This key needs the `admin` scope [data-retention#1] [authentication#2]. Beacon removes the user's raw events and profile within **30 days** [data-retention#1].",
+      "citations": [
+        "data-retention#1",
+        "authentication#2"
+      ],
+      "tokens": 716,
+      "latency_s": 1.0462414680005168,
+      "raw_answer": "To honor a user deletion request, call `DELETE /v3/users/{distinct_id}` [data-retention#1]. This key needs the `admin` scope [data-retention#1] [authentication#2]. Beacon removes the user's raw events and profile within **30 days** [data-retention#1]."
+    },
+    {
+      "id": "q18",
+      "answerable": true,
+      "abstained": false,
+      "facts_found": 1.0,
+      "cites_relevant": true,
+      "correct": true,
+      "answer": "New events are rejected with error code BCN-4292 once the Free workspace reaches its monthly cap. [plans-and-pricing#1]\n\nOn the Free plan, ingestion stops at 100% of the monthly volume until the next calendar month, or you can upgrade to continue receiving events. [billing#2]",
+      "citations": [
+        "plans-and-pricing#1",
+        "billing#2"
+      ],
+      "tokens": 1906,
+      "latency_s": 11.067350168999837,
+      "raw_answer": "New events are rejected with error code BCN-4292 once the Free workspace reaches its monthly cap. [plans-and-pricing#1]\n\nOn the Free plan, ingestion stops at 100% of the monthly volume until the next calendar month, or you can upgrade to continue receiving events. [billing#2]"
+    },
+    {
+      "id": "q19",
+      "answerable": true,
+      "abstained": false,
+      "facts_found": 1.0,
+      "cites_relevant": true,
+      "correct": true,
+      "answer": "Events more than 72 hours old are rejected with error code `BCN-1003` [troubleshooting#0] [ingestion-api#3]. To load older historical data, you can use a backfill import, which support can enable for Team and Enterprise workspaces [ingestion-api#3].",
+      "citations": [
+        "troubleshooting#0",
+        "ingestion-api#3"
+      ],
+      "tokens": 951,
+      "latency_s": 1.3340228030010621,
+      "raw_answer": "Events more than 72 hours old are rejected with error code `BCN-1003` [troubleshooting#0] [ingestion-api#3]. To load older historical data, you can use a backfill import, which support can enable for Team and Enterprise workspaces [ingestion-api#3]."
+    },
+    {
+      "id": "q20",
+      "answerable": false,
+      "abstained": true,
+      "facts_found": 1.0,
+      "cites_relevant": false,
+      "correct": true,
+      "answer": "I don't know based on the Beacon docs.",
+      "citations": [],
+      "tokens": 546,
+      "latency_s": 1.1339196999997512,
+      "raw_answer": "I don't know based on the Beacon docs."
+    },
+    {
+      "id": "q21",
+      "answerable": false,
+      "abstained": true,
+      "facts_found": 1.0,
+      "cites_relevant": false,
+      "correct": true,
+      "answer": "I don't know based on the Beacon docs.",
+      "citations": [],
+      "tokens": 547,
+      "latency_s": 0.6342951059996267,
+      "raw_answer": "I don't know based on the Beacon docs."
+    },
+    {
+      "id": "q22",
+      "answerable": false,
+      "abstained": true,
+      "facts_found": 1.0,
+      "cites_relevant": false,
+      "correct": true,
+      "answer": "I don't know based on the Beacon docs.",
+      "citations": [],
+      "tokens": 593,
+      "latency_s": 0.838551376000396,
+      "raw_answer": "I don't know based on the Beacon docs."
+    },
+    {
+      "id": "q23",
+      "answerable": false,
+      "abstained": true,
+      "facts_found": 1.0,
+      "cites_relevant": false,
+      "correct": true,
+      "answer": "I don't know based on the Beacon docs.",
+      "citations": [],
+      "tokens": 719,
+      "latency_s": 1.6359423129997595,
+      "raw_answer": "I don't know based on the Beacon docs."
+    }
+  ]
+}

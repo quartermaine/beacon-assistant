@@ -13,6 +13,7 @@ from beacon.answer import (
     find_citations,
     is_no_answer,
     remove_invalid_citations,
+    split_grouped_citations,
 )
 from beacon.llm import LLM
 from beacon.prompt import NO_ANSWER
@@ -43,6 +44,21 @@ def test_citations_to_chunks_that_were_not_given_are_removed():
 
     assert "[rate-limits#1]" in clean
     assert "pricing#9" not in clean
+
+
+def test_grouped_citations_are_split_into_one_per_bracket():
+    """Several ids in one pair of brackets become one citation each.
+
+    Gemini often writes [ingestion-api#2, rate-limits#5]. Before this fix the
+    citation check found nothing there, so 5 correct answers in the evals were
+    replaced by "I don't know". After splitting, both ids are found.
+    """
+    text = "At most 500 events [ingestion-api#2, rate-limits#5]."
+
+    split = split_grouped_citations(text)
+
+    assert split == "At most 500 events [ingestion-api#2] [rate-limits#5]."
+    assert find_citations(split) == ["ingestion-api#2", "rate-limits#5"]
 
 
 def test_the_no_answer_reply_is_recognised_loosely():

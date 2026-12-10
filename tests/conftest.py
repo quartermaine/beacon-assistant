@@ -13,6 +13,7 @@ from beacon.store import Store
 
 @pytest.fixture(scope="session")
 def settings() -> Settings:
+    """Return the real settings, read once per test run."""
     return Settings()
 
 
@@ -25,11 +26,13 @@ def needs_keys(settings):
 
 @pytest.fixture(scope="session")
 def embedder(settings) -> TextEmbedding:
+    """Return the real embedding model, loaded once per test run."""
     return TextEmbedding(settings.embed_model)
 
 
 @pytest.fixture(scope="session")
 def chunks(settings) -> list[Chunk]:
+    """Return every chunk of the real Beacon docs (79 today)."""
     docs = load_docs(settings.docs_dir)
     return [c for doc_id, text in docs.items() for c in chunk_markdown(doc_id, text)]
 

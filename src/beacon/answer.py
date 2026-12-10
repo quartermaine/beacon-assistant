@@ -16,6 +16,8 @@ from beacon.retriever import Retriever, load_retriever
 
 # A citation is a chunk id in square brackets, like [rate-limits#1].
 CITATION = re.compile(r"\[([\w-]+#\d+)\]")
+# Several ids in one pair of brackets, like [rate-limits#1, alerts#2].
+GROUPED_CITATION = re.compile(r"\[([\w-]+#\d+(?:\s*,\s*[\w-]+#\d+)+)\]")
 
 
 class Answer(BaseModel):
@@ -54,10 +56,23 @@ def is_no_answer(text: str) -> bool:
     return needle in text.lower()
 
 
+def split_grouped_citations(text: str) -> str:
+    """Rewrite grouped citations as one per bracket: [a#1, b#2] -> [a#1] [b#2].
+
+    The prompt asks for one id per bracket, but models sometimes group them. Running
+    this first lets the other citation checks, which expect [one-id], see every id.
+    """
+    for group in GROUPED_CITATION.findall(text):
+        ids = [id.strip() for id in group.split(",")]
+        text = text.replace(f"[{group}]", " ".join(f"[{id}]" for id in ids))
+    return text
+
+
 class Assistant:
     """Answers questions from the Beacon docs, citing the chunks it used."""
 
     def __init__(self, retriever: Retriever, llm: LLM, k: int = 5):
+        """Keep the retriever, the LLM, and how many chunks to give the model."""
         self._retriever = retriever
         self._llm = llm
         self._k = k
@@ -72,7 +87,8 @@ class Assistant:
         messages = build_prompt(question, chunks)
         raw = self._llm.complete(messages, temperature=0)
 
-        text = remove_invalid_citations(raw.text, set(sources)).strip()
+        text = split_grouped_citations(raw.text)
+        text = remove_invalid_citations(text, set(sources)).strip()
         citations = find_citations(text)
 
         if is_no_answer(raw.text) or not citations:
