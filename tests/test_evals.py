@@ -51,6 +51,7 @@ def test_evaluate_scores_a_known_search():
     questions = [question("q1", ["a"]), question("q2", ["z"])]
 
     def search(text, k):
+        """A made-up search that always returns the same two pages."""
         return ["a", "b"]
 
     report = evaluate("test", search, questions)
@@ -69,6 +70,7 @@ def test_the_full_search_meets_the_quality_target(retriever, settings):
     """
 
     def search(text, k):
+        """The real full search, as page ids."""
         return [h.chunk.doc_id for h in retriever.search(text, k)]
 
     report = evaluate("full", search, load_questions(settings.evals_path))

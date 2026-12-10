@@ -9,6 +9,13 @@ ROOT = Path(__file__).resolve().parents[2]  # the project folder
 
 
 class Settings(BaseSettings):
+    """Every setting of the app, with defaults for local development.
+
+    Each one can be overridden by an environment variable with the BEACON_ prefix
+    (BEACON_K=3) or by the .env file. The API keys keep their usual names
+    (GEMINI_API_KEY, OPENROUTER_API_KEY) and are hidden when printed.
+    """
+
     model_config = SettingsConfigDict(
         env_prefix="BEACON_", env_file=ROOT / ".env", extra="ignore"
     )
