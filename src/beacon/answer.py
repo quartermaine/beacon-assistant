@@ -13,6 +13,15 @@ from beacon.config import Settings
 from beacon.llm import LLM, LLMResult
 from beacon.prompt import NO_ANSWER, build_prompt
 from beacon.retriever import Retriever, load_retriever
+from beacon.tracing import (
+    CHAIN,
+    INPUT,
+    KIND,
+    OUTPUT,
+    RETRIEVER,
+    TRACER,
+    retrieval_attributes,
+)
 
 # A citation is a chunk id in square brackets, like [rate-limits#1].
 CITATION = re.compile(r"\[([\w-]+#\d+)\]")
@@ -80,33 +89,43 @@ class Assistant:
     def answer(self, question: str) -> Answer:
         """Return a grounded answer to the question, or NO_ANSWER."""
 
-        hits = self._retriever.search(question, k=self._k)
-        chunks = [hit.chunk for hit in hits]
-        sources = [chunk.id for chunk in chunks]
+        with TRACER.start_as_current_span("answer") as span:
+            span.set_attribute(KIND, CHAIN)
+            span.set_attribute(INPUT, question)
 
-        messages = build_prompt(question, chunks)
-        raw = self._llm.complete(messages, temperature=0)
+            with TRACER.start_as_current_span("retrieve") as retrieve_span:
+                hits = self._retriever.search(question, k=self._k)
+                retrieve_span.set_attribute(KIND, RETRIEVER)
+                retrieve_span.set_attribute(INPUT, question)
+                retrieve_span.set_attributes(retrieval_attributes(hits))
 
-        text = split_grouped_citations(raw.text)
-        text = remove_invalid_citations(text, set(sources)).strip()
-        citations = find_citations(text)
+            chunks = [hit.chunk for hit in hits]
+            sources = [chunk.id for chunk in chunks]
 
-        if is_no_answer(raw.text) or not citations:
+            messages = build_prompt(question, chunks)
+            raw = self._llm.complete(messages, temperature=0)
+
+            text = split_grouped_citations(raw.text)
+            text = remove_invalid_citations(text, set(sources)).strip()
+            citations = find_citations(text)
+
+            if is_no_answer(raw.text) or not citations:
+                span.set_attribute(OUTPUT, NO_ANSWER)
+                return Answer(
+                    text=NO_ANSWER,
+                    citations=[],
+                    abstained=True,
+                    sources=sources,
+                    raw=raw,
+                )
+            span.set_attribute(OUTPUT, text)
             return Answer(
-                text=NO_ANSWER,
-                citations=[],
-                abstained=True,
+                text=text,
+                citations=citations,
+                abstained=False,
                 sources=sources,
                 raw=raw,
             )
-
-        return Answer(
-            text=text,
-            citations=citations,
-            abstained=False,
-            sources=sources,
-            raw=raw,
-        )
 
 
 def load_assistant(settings: Settings) -> Assistant:

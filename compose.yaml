@@ -7,5 +7,18 @@ services:
       - chroma_data:/data
     restart: unless-stopped
 
+  phoenix:
+    image: arizephoenix/phoenix:version-22.0.1
+    ports:
+      - "127.0.0.1:6006:6006"  # the UI, and where traces are sent (/v1/traces)
+    environment:
+      - PHOENIX_WORKING_DIR=/mnt/data
+      - PHOENIX_ENABLE_AUTH=false  # local only (127.0.0.1); on by default since Phoenix 22
+      - PHOENIX_TELEMETRY_ENABLED=false  # don't send usage data to Arize
+    volumes:
+      - phoenix_data:/mnt/data  # traces survive a restart
+    restart: unless-stopped
+
 volumes:
   chroma_data:
+  phoenix_data:

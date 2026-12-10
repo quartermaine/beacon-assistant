@@ -17,7 +17,8 @@ One branch and one pull request per feature.
 - [X] Prompt with the retrieved sources
 - [X] Answers: retrieve, prompt, call the LLM, keep only citations to the given sources, and "I don't know" when the sources don't answer
 - [X] Answer evals: facts, citations and abstention on the gold questions
-- [ ] Tracing with Phoenix: retrieval, prompt and LLM call per question, for the app and the eval runs, with an LLM-judge faithfulness score on the traced answers
+- [X] Tracing with Phoenix: retrieval, prompt and LLM call per question, for the app and the eval runs
+- [ ] LLM-judge faithfulness: a judge model scores each traced answer, shown next to its trace in Phoenix
 
 ## 3. Ship (v1)
 
