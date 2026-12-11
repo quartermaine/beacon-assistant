@@ -26,6 +26,8 @@ from pydantic import BaseModel
 from beacon.answer import Answer, load_assistant
 from beacon.config import ROOT, Settings
 from beacon.evals import EvalQuestion
+from beacon.judge import Verdict, annotate, judge
+from beacon.llm import LLM
 from beacon.tracing import setup_tracing
 
 RESULTS_PATH = ROOT / "evals" / "answers.json"
@@ -47,6 +49,8 @@ class QuestionResult(BaseModel):
     tokens: int  # input + output tokens of the LLM call
     latency_s: float
     raw_answer: str  # the model's reply before the citation checks
+    faithful: bool | None = None  # the judge's verdict; None if not judged (abstained)
+    judge_reason: str | None = None
 
 
 class AnswerReport(BaseModel):
@@ -59,6 +63,7 @@ class AnswerReport(BaseModel):
     false_abstentions: float
     tokens: int  # total over all questions
     failures: list[str]  # ids of the questions that were not correct
+    faithfulness: float | None = None  # share of answers the judge found faithful
 
 
 def load_all_questions(path: Path) -> list[EvalQuestion]:
@@ -91,7 +96,9 @@ def cites_relevant(citations: list[str], relevant_docs: list[str]) -> bool:
     return any(citation.split("#")[0] in relevant_docs for citation in citations)
 
 
-def score(question: EvalQuestion, answer: Answer) -> QuestionResult:
+def score(
+    question: EvalQuestion, answer: Answer, verdict: Verdict | None = None
+) -> QuestionResult:
     """Score one answer against its gold question.
 
     An answerable question is correct only if the assistant answered (did not
@@ -118,6 +125,8 @@ def score(question: EvalQuestion, answer: Answer) -> QuestionResult:
         tokens=answer.raw.input_tokens + answer.raw.output_tokens,
         latency_s=answer.raw.latency_s,
         raw_answer=answer.raw.text,
+        faithful=verdict.faithful if verdict else None,
+        judge_reason=verdict.reason if verdict else None,
     )
 
 
@@ -137,6 +146,11 @@ def summarize(results: list[QuestionResult]) -> AnswerReport:
     abstention = sum(r.abstained for r in others) / len(others)
     tokens = sum(r.tokens for r in results)
     failures = [r.id for r in results if not r.correct]
+    judged = [r for r in results if r.faithful is not None]
+    if judged:
+        faithfulness = sum(r.faithful for r in judged) / len(judged)
+    else:
+        faithfulness = None
     return AnswerReport(
         questions=len(results),
         facts=facts,
@@ -145,15 +159,17 @@ def summarize(results: list[QuestionResult]) -> AnswerReport:
         false_abstentions=false_abstentions,
         tokens=tokens,
         failures=failures,
+        faithfulness=faithfulness,
     )
 
 
 def main() -> None:
     """Ask every gold question, print the scores and save everything.
 
-    The questions are asked one after the other (23 LLM calls). The scores, the
-    models used and every question's answer go to evals/answers.json, so a failure
-    can be read there, and runs before and after a change can be compared.
+    The questions are asked one after the other (23 LLM calls), and every answer
+    that is not "I don't know" is checked by the LLM judge (about 19 more calls).
+    The scores, the models used and every question's answer go to evals/answers.json,
+    so a failure can be read there, and runs before and after a change can be compared.
     """
     settings = Settings()
     tracing = setup_tracing(settings)
@@ -161,13 +177,24 @@ def main() -> None:
     assistant = load_assistant(settings)
     questions = load_all_questions(settings.evals_path)
 
-    results = [score(q, assistant.answer(q.question)) for q in questions]
+    judge_llm = LLM(settings)
+    results = []
+    for q in questions:
+        answer = assistant.answer(q.question)
+        verdict = None
+        if not answer.abstained:  # "I don't know" makes no claims to check
+            verdict = judge(judge_llm, q.question, answer.chunks, answer.text)
+            if tracing and answer.span_id:
+                annotate(settings, answer.span_id, verdict)
+        results.append(score(q, answer, verdict))
     report = summarize(results)
 
     print(f"facts {report.facts:.2f}  citations {report.citations:.2f}")
     print(
         f"abstention {report.abstention:.2f}  false_abstentions {report.false_abstentions:.2f}"
     )
+    if report.faithfulness is not None:
+        print(f"faithfulness {report.faithfulness:.2f} (LLM judge)")
     print(f"total tokens: {report.tokens}")
     print(f"failures: {report.failures}")
 
