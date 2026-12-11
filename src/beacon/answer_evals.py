@@ -51,6 +51,7 @@ class QuestionResult(BaseModel):
     raw_answer: str  # the model's reply before the citation checks
     faithful: bool | None = None  # the judge's verdict; None if not judged (abstained)
     judge_reason: str | None = None
+    judge_tokens: int = 0  # input + output tokens of the judge call
 
 
 class AnswerReport(BaseModel):
@@ -64,6 +65,7 @@ class AnswerReport(BaseModel):
     tokens: int  # total over all questions
     failures: list[str]  # ids of the questions that were not correct
     faithfulness: float | None = None  # share of answers the judge found faithful
+    judge_tokens: int = 0  # total over all judged answers
 
 
 def load_all_questions(path: Path) -> list[EvalQuestion]:
@@ -127,6 +129,7 @@ def score(
         raw_answer=answer.raw.text,
         faithful=verdict.faithful if verdict else None,
         judge_reason=verdict.reason if verdict else None,
+        judge_tokens=verdict.tokens if verdict else 0,
     )
 
 
@@ -160,6 +163,7 @@ def summarize(results: list[QuestionResult]) -> AnswerReport:
         tokens=tokens,
         failures=failures,
         faithfulness=faithfulness,
+        judge_tokens=sum(r.judge_tokens for r in results),
     )
 
 
@@ -185,7 +189,10 @@ def main() -> None:
         if not answer.abstained:  # "I don't know" makes no claims to check
             verdict = judge(judge_llm, q.question, answer.chunks, answer.text)
             if tracing and answer.span_id:
-                annotate(settings, answer.span_id, verdict)
+                try:
+                    annotate(settings, answer.span_id, verdict)
+                except Exception as error:
+                    print(f"warning: could not annotate {q.id}: {error}")
         results.append(score(q, answer, verdict))
     report = summarize(results)
 
@@ -195,7 +202,7 @@ def main() -> None:
     )
     if report.faithfulness is not None:
         print(f"faithfulness {report.faithfulness:.2f} (LLM judge)")
-    print(f"total tokens: {report.tokens}")
+    print(f"total tokens: {report.tokens} (answers) + {report.judge_tokens} (judge)")
     print(f"failures: {report.failures}")
 
     results_file = {

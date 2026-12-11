@@ -33,6 +33,7 @@ class Verdict(BaseModel):
 
     faithful: bool
     reason: str
+    tokens: int = 0  # input + output tokens of the judge call
 
 
 def judge_messages(question: str, chunks: list[Chunk], answer: str) -> list[dict]:
@@ -63,7 +64,9 @@ def judge(llm: LLM, question: str, chunks: list[Chunk], answer: str) -> Verdict:
     """Ask the judge whether the answer is supported by the chunks."""
     messages = judge_messages(question, chunks, answer)
     reply = llm.complete(messages, temperature=0)
-    return parse_verdict(reply.text)
+    verdict = parse_verdict(reply.text)
+    verdict.tokens = reply.input_tokens + reply.output_tokens
+    return verdict
 
 
 def annotate(settings: Settings, span_id: str, verdict: Verdict) -> None:

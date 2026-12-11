@@ -3,16 +3,16 @@
   "llm_fallback": "openrouter:nvidia/nemotron-3.5-lightning:free",
   "report": {
     "questions": 23,
-    "facts": 0.9210526315789473,
+    "facts": 0.9473684210526315,
     "citations": 0.9473684210526315,
     "abstention": 1.0,
     "false_abstentions": 0.05263157894736842,
-    "tokens": 19538,
+    "tokens": 17720,
     "failures": [
-      "q15",
-      "q19"
+      "q15"
     ],
-    "faithfulness": 1.0
+    "faithfulness": 1.0,
+    "judge_tokens": 12414
   },
   "results": [
     {
@@ -28,10 +28,11 @@
         "rate-limits#1"
       ],
       "tokens": 621,
-      "latency_s": 1.9450555690000328,
+      "latency_s": 11.526498469000217,
       "raw_answer": "The API rate limit on the Team plan is 600 requests per minute [changelog#0] [rate-limits#1].",
       "faithful": true,
-      "judge_reason": "The sources explicitly state that the Team plan API rate limit is 600 requests per minute."
+      "judge_reason": "Every claim in the answer is directly supported by the provided sources.",
+      "judge_tokens": 578
     },
     {
       "id": "q02",
@@ -40,17 +41,17 @@
       "facts_found": 1.0,
       "cites_relevant": true,
       "correct": true,
-      "answer": "One batch request can contain at most 500 events [ingestion-api#2] [rate-limits#5] [troubleshooting#2].",
+      "answer": "One batch request can carry up to 500 events [ingestion-api#2] [rate-limits#5].",
       "citations": [
         "ingestion-api#2",
-        "rate-limits#5",
-        "troubleshooting#2"
+        "rate-limits#5"
       ],
-      "tokens": 685,
-      "latency_s": 1.7851610249999794,
-      "raw_answer": "One batch request can contain at most 500 events [ingestion-api#2] [rate-limits#5] [troubleshooting#2].",
+      "tokens": 679,
+      "latency_s": 2.320517344000109,
+      "raw_answer": "One batch request can carry up to 500 events [ingestion-api#2] [rate-limits#5].",
       "faithful": true,
-      "judge_reason": "The answer correctly states the maximum number of events per batch based on the provided sources."
+      "judge_reason": "The sources explicitly state that a batch can contain at most 500 events.",
+      "judge_tokens": 640
     },
     {
       "id": "q03",
@@ -64,10 +65,11 @@
         "data-retention#0"
       ],
       "tokens": 668,
-      "latency_s": 0.562709590999475,
+      "latency_s": 8.076431291000517,
       "raw_answer": "Beacon keeps raw events for 30 days on the Free plan [data-retention#0].",
       "faithful": true,
-      "judge_reason": "The answer accurately states that raw events are kept for 30 days on the Free plan, which is directly supported by the sources."
+      "judge_reason": "The answer correctly states that raw events are kept for 30 days on the Free plan, as supported by the source.",
+      "judge_tokens": 637
     },
     {
       "id": "q04",
@@ -82,10 +84,11 @@
         "rate-limits#4"
       ],
       "tokens": 1049,
-      "latency_s": 1.1593731809998644,
+      "latency_s": 12.267314149000413,
       "raw_answer": "You read the `Retry-After` header [troubleshooting#2] [rate-limits#4].",
       "faithful": true,
-      "judge_reason": "The answer correctly identifies the `Retry-After` header using the provided sources."
+      "judge_reason": "Every claim in the answer is directly supported by the provided sources.",
+      "judge_tokens": 1006
     },
     {
       "id": "q05",
@@ -94,15 +97,16 @@
       "facts_found": 1.0,
       "cites_relevant": true,
       "correct": true,
-      "answer": "To verify a webhook delivery from Beacon:\n\n1. Take the timestamp `t` from the `Beacon-Signature` header and the raw request body [webhooks#3].\n2. Compute an HMAC-SHA256 of the string `t.body` using your endpoint's signing secret [webhooks#3].\n3. Compare your result with the `v1` value in the `Beacon-Signature` header using a constant-time comparison [webhooks#3].\n4. Reject the delivery if `t` is more than 5 minutes old [webhooks#3].",
+      "answer": "To verify a webhook delivery from Beacon, follow these steps:\n\n1. Take the timestamp `t` from the `Beacon-Signature` header and the **raw** request body [webhooks#3].\n2. Compute an HMAC-SHA256 of the string `t.body` using your endpoint's signing secret [webhooks#3].\n3. Compare your result with the `v1` value in the `Beacon-Signature` header using a constant-time comparison [webhooks#3].\n4. Reject the delivery if `t` is more than **5 minutes** old to block replay attacks [webhooks#3].",
       "citations": [
         "webhooks#3"
       ],
-      "tokens": 836,
-      "latency_s": 0.9912614129998474,
-      "raw_answer": "To verify a webhook delivery from Beacon:\n\n1. Take the timestamp `t` from the `Beacon-Signature` header and the raw request body [webhooks#3].\n2. Compute an HMAC-SHA256 of the string `t.body` using your endpoint's signing secret [webhooks#3].\n3. Compare your result with the `v1` value in the `Beacon-Signature` header using a constant-time comparison [webhooks#3].\n4. Reject the delivery if `t` is more than 5 minutes old [webhooks#3].",
+      "tokens": 847,
+      "latency_s": 5.894568786000491,
+      "raw_answer": "To verify a webhook delivery from Beacon, follow these steps:\n\n1. Take the timestamp `t` from the `Beacon-Signature` header and the **raw** request body [webhooks#3].\n2. Compute an HMAC-SHA256 of the string `t.body` using your endpoint's signing secret [webhooks#3].\n3. Compare your result with the `v1` value in the `Beacon-Signature` header using a constant-time comparison [webhooks#3].\n4. Reject the delivery if `t` is more than **5 minutes** old to block replay attacks [webhooks#3].",
       "faithful": true,
-      "judge_reason": "All claims in the answer are directly supported by the provided sources."
+      "judge_reason": "Every claim in the answer is directly supported by the provided sources.",
+      "judge_tokens": 804
     },
     {
       "id": "q06",
@@ -117,10 +121,11 @@
         "authentication#2"
       ],
       "tokens": 1069,
-      "latency_s": 1.2011554470000192,
+      "latency_s": 0.5693554879999283,
       "raw_answer": "Error code `BCN-2002` means that the API key lacks the required scope [error-codes#1] [authentication#2].",
       "faithful": true,
-      "judge_reason": "The sources confirm that error code BCN-2002 means the API key lacks the required scope."
+      "judge_reason": "The source confirms that `BCN-2002` means the API key lacks the required scope.",
+      "judge_tokens": 1035
     },
     {
       "id": "q07",
@@ -129,15 +134,16 @@
       "facts_found": 1.0,
       "cites_relevant": true,
       "correct": true,
-      "answer": "A key that has not been used for 90 days is disabled automatically [authentication#5]. Beacon emails the workspace admins 14 days before disabling it [authentication#5]. Requests with a disabled key fail with `401 Unauthorized` and error code `BCN-2003` [authentication#5], and an admin can re-enable the key from the console [authentication#5].",
+      "answer": "A key that has not been used for 90 days is disabled automatically [authentication#5]. Beacon emails the workspace admins 14 days before disabling the key [authentication#5]. Requests made with a disabled key fail with `401 Unauthorized` and error code `BCN-2003` [authentication#5]. An admin can re-enable a disabled key from the console [authentication#5].",
       "citations": [
         "authentication#5"
       ],
-      "tokens": 774,
-      "latency_s": 0.727984502000254,
-      "raw_answer": "A key that has not been used for 90 days is disabled automatically [authentication#5]. Beacon emails the workspace admins 14 days before disabling it [authentication#5]. Requests with a disabled key fail with `401 Unauthorized` and error code `BCN-2003` [authentication#5], and an admin can re-enable the key from the console [authentication#5].",
+      "tokens": 776,
+      "latency_s": 1.3899487730004694,
+      "raw_answer": "A key that has not been used for 90 days is disabled automatically [authentication#5]. Beacon emails the workspace admins 14 days before disabling the key [authentication#5]. Requests made with a disabled key fail with `401 Unauthorized` and error code `BCN-2003` [authentication#5]. An admin can re-enable a disabled key from the console [authentication#5].",
       "faithful": true,
-      "judge_reason": "Every claim in the answer is directly supported by the provided sources."
+      "judge_reason": "Every claim in the answer is directly supported by the provided sources.",
+      "judge_tokens": 733
     },
     {
       "id": "q08",
@@ -146,15 +152,16 @@
       "facts_found": 1.0,
       "cites_relevant": true,
       "correct": true,
-      "answer": "Data exports use the **Parquet** format [exports#2].",
+      "answer": "Data exports are written as Parquet files [exports#2].",
       "citations": [
         "exports#2"
       ],
-      "tokens": 480,
-      "latency_s": 0.6690705009996236,
-      "raw_answer": "Data exports use the **Parquet** format [exports#2].",
+      "tokens": 479,
+      "latency_s": 11.970977961999779,
+      "raw_answer": "Data exports are written as Parquet files [exports#2].",
       "faithful": true,
-      "judge_reason": "The answer correctly states that data exports use the Parquet format, which is supported by the sources."
+      "judge_reason": "The answer correctly states that data exports are written as Parquet files, which is directly supported by the source.",
+      "judge_tokens": 445
     },
     {
       "id": "q09",
@@ -168,10 +175,11 @@
         "exports#3"
       ],
       "tokens": 597,
-      "latency_s": 0.9729870970004413,
+      "latency_s": 1.6247059540000919,
       "raw_answer": "Scheduled exports run once a day at 02:00 UTC and export the previous day's events [exports#3].",
       "faithful": true,
-      "judge_reason": "The answer directly matches the scheduled export timing described in exports#3."
+      "judge_reason": "Every claim in the answer is directly supported by the provided sources.",
+      "judge_tokens": 554
     },
     {
       "id": "q10",
@@ -180,15 +188,16 @@
       "facts_found": 1.0,
       "cites_relevant": true,
       "correct": true,
-      "answer": "The Team plan costs $49 per seat per month, with a minimum of 3 seats [plans-and-pricing#2]",
+      "answer": "The Team plan costs $49 per seat per month, with a minimum of 3 seats [plans-and-pricing#2].",
       "citations": [
         "plans-and-pricing#2"
       ],
-      "tokens": 2030,
-      "latency_s": 13.724657952000598,
-      "raw_answer": "The Team plan costs $49 per seat per month, with a minimum of 3 seats [plans-and-pricing#2]",
+      "tokens": 669,
+      "latency_s": 1.0211066470001242,
+      "raw_answer": "The Team plan costs $49 per seat per month, with a minimum of 3 seats [plans-and-pricing#2].",
       "faithful": true,
-      "judge_reason": "The answer correctly states the price per seat and the minimum seat requirement for the Team plan based on the sources."
+      "judge_reason": "The answer correctly states the price and seat minimum for the Team plan as found in the source.",
+      "judge_tokens": 632
     },
     {
       "id": "q11",
@@ -197,16 +206,17 @@
       "facts_found": 1.0,
       "cites_relevant": true,
       "correct": true,
-      "answer": "Enterprise customers can ask support to migrate a workspace to the other region [security-and-compliance#1]. This is not available on Free or Team plans [security-and-compliance#1], and the region cannot be changed in the console afterwards [security-and-compliance#1] [getting-started#1].",
+      "answer": "The data region cannot be changed in the console after a workspace is created [security-and-compliance#1] [getting-started#1]. However, Enterprise customers can ask support to migrate a workspace to the other region, while this is not available on Free or Team plans [security-and-compliance#1].",
       "citations": [
         "security-and-compliance#1",
         "getting-started#1"
       ],
-      "tokens": 676,
-      "latency_s": 1.5192908560002252,
-      "raw_answer": "Enterprise customers can ask support to migrate a workspace to the other region [security-and-compliance#1]. This is not available on Free or Team plans [security-and-compliance#1], and the region cannot be changed in the console afterwards [security-and-compliance#1] [getting-started#1].",
+      "tokens": 675,
+      "latency_s": 0.7730619719995957,
+      "raw_answer": "The data region cannot be changed in the console after a workspace is created [security-and-compliance#1] [getting-started#1]. However, Enterprise customers can ask support to migrate a workspace to the other region, while this is not available on Free or Team plans [security-and-compliance#1].",
       "faithful": true,
-      "judge_reason": "The answer correctly explains that region migration is available only to Enterprise customers via support and cannot be done in the console."
+      "judge_reason": "Every claim in the answer is directly supported by the provided sources.",
+      "judge_tokens": 632
     },
     {
       "id": "q12",
@@ -215,15 +225,16 @@
       "facts_found": 1.0,
       "cites_relevant": true,
       "correct": true,
-      "answer": "Alert conditions are evaluated every minute on Team and Enterprise plans [alerts#2].",
+      "answer": "Alert conditions are evaluated every minute on Team [alerts#2].",
       "citations": [
         "alerts#2"
       ],
-      "tokens": 511,
-      "latency_s": 0.8432011380000404,
-      "raw_answer": "Alert conditions are evaluated every minute on Team and Enterprise plans [alerts#2].",
+      "tokens": 508,
+      "latency_s": 0.5505204479995882,
+      "raw_answer": "Alert conditions are evaluated every minute on Team [alerts#2].",
       "faithful": true,
-      "judge_reason": "The answer correctly states that alert conditions are evaluated every minute on Team plans, which matches the source text."
+      "judge_reason": "The sources explicitly state that alert conditions are evaluated every minute on Team.",
+      "judge_tokens": 466
     },
     {
       "id": "q13",
@@ -238,10 +249,11 @@
         "changelog#0"
       ],
       "tokens": 822,
-      "latency_s": 2.830227553000441,
+      "latency_s": 3.896222229000159,
       "raw_answer": "Beacon retries failed webhook deliveries up to 8 times [webhooks#4] [changelog#0].",
       "faithful": true,
-      "judge_reason": "The answer correctly states that Beacon retries failed webhook deliveries up to 8 times, which is supported by the sources."
+      "judge_reason": "The answer correctly states that failed webhook deliveries are retried up to 8 times, which is supported by the sources.",
+      "judge_tokens": 790
     },
     {
       "id": "q14",
@@ -250,15 +262,16 @@
       "facts_found": 1.0,
       "cites_relevant": true,
       "correct": true,
-      "answer": "API v2 will be shut down on **2026-12-31** [changelog#2].",
+      "answer": "API v2 will be shut down on December 31, 2026 [changelog#2].",
       "citations": [
         "changelog#2"
       ],
-      "tokens": 599,
-      "latency_s": 2.4634896429997752,
-      "raw_answer": "API v2 will be shut down on **2026-12-31** [changelog#2].",
+      "tokens": 597,
+      "latency_s": 2.4058236380005837,
+      "raw_answer": "API v2 will be shut down on December 31, 2026 [changelog#2].",
       "faithful": true,
-      "judge_reason": "The answer correctly states the shutdown date for API v2 as found in the changelog."
+      "judge_reason": "The sources explicitly state that API v2 will be shut down on December 31, 2026.",
+      "judge_tokens": 565
     },
     {
       "id": "q15",
@@ -270,10 +283,11 @@
       "answer": "I don't know based on the Beacon docs.",
       "citations": [],
       "tokens": 1090,
-      "latency_s": 3.784608586000104,
+      "latency_s": 1.742406200000005,
       "raw_answer": "I don't know based on the Beacon docs.",
       "faithful": null,
-      "judge_reason": null
+      "judge_reason": null,
+      "judge_tokens": 0
     },
     {
       "id": "q16",
@@ -282,16 +296,17 @@
       "facts_found": 1.0,
       "cites_relevant": true,
       "correct": true,
-      "answer": "Yes, an owner can enforce SSO so members cannot sign in with a password [sso-and-roles#1]. \nNew users who sign in for the first time are created automatically with the **Viewer** role, which an admin can change [sso-and-roles#2].",
+      "answer": "Yes, on Enterprise an owner can turn on **Enforce SSO**, which forces members to sign in through the identity provider (such as Okta) instead of a password. [sso-and-roles#1]  \nNew users who sign in for the first time are automatically created with the default role of **Viewer**. [sso-and-roles#2]",
       "citations": [
         "sso-and-roles#1",
         "sso-and-roles#2"
       ],
-      "tokens": 612,
-      "latency_s": 1.0955283000002964,
-      "raw_answer": "Yes, an owner can enforce SSO so members cannot sign in with a password [sso-and-roles#1]. \nNew users who sign in for the first time are created automatically with the **Viewer** role, which an admin can change [sso-and-roles#2].",
+      "tokens": 1728,
+      "latency_s": 11.661377378999532,
+      "raw_answer": "Yes, on Enterprise an owner can turn on **Enforce SSO**, which forces members to sign in through the identity provider (such as Okta) instead of a password. [sso-and-roles#1]  \nNew users who sign in for the first time are automatically created with the default role of **Viewer**. [sso-and-roles#2]",
       "faithful": true,
-      "judge_reason": "Every claim in the answer is directly supported by the provided sources."
+      "judge_reason": "Every claim in the answer is directly supported by the provided sources.",
+      "judge_tokens": 585
     },
     {
       "id": "q17",
@@ -300,15 +315,16 @@
       "facts_found": 1.0,
       "cites_relevant": true,
       "correct": true,
-      "answer": "To delete a user's data, you make the following API call: `DELETE /v3/users/{distinct_id}` [data-retention#1]. The key needs the `admin` scope [data-retention#1]. Beacon removes the user's raw events and profile within **30 days** [data-retention#1].",
+      "answer": "To delete a user's data, you make the following API call: `DELETE /v3/users/{distinct_id}` [data-retention#1]. \n\nThis key needs the `admin` scope [data-retention#1]. \n\nBeacon removes the user's raw events and profile within **30 days** [data-retention#1].",
       "citations": [
         "data-retention#1"
       ],
-      "tokens": 718,
-      "latency_s": 0.8407825490003233,
-      "raw_answer": "To delete a user's data, you make the following API call: `DELETE /v3/users/{distinct_id}` [data-retention#1]. The key needs the `admin` scope [data-retention#1]. Beacon removes the user's raw events and profile within **30 days** [data-retention#1].",
+      "tokens": 722,
+      "latency_s": 1.4651661059997423,
+      "raw_answer": "To delete a user's data, you make the following API call: `DELETE /v3/users/{distinct_id}` [data-retention#1]. \n\nThis key needs the `admin` scope [data-retention#1]. \n\nBeacon removes the user's raw events and profile within **30 days** [data-retention#1].",
       "faithful": true,
-      "judge_reason": "Every claim in the answer is directly supported by the provided sources."
+      "judge_reason": "Every claim in the answer is directly supported by the provided sources.",
+      "judge_tokens": 679
     },
     {
       "id": "q18",
@@ -317,33 +333,35 @@
       "facts_found": 1.0,
       "cites_relevant": true,
       "correct": true,
-      "answer": "When a Free workspace reaches its monthly cap, new events are rejected with error code `BCN-4292` [plans-and-pricing#1]. You can either wait until the next calendar month or upgrade your workspace [plans-and-pricing#1].",
+      "answer": "New events are rejected with error code `BCN-4292` [plans-and-pricing#1]. Your options are to wait until the next calendar month or upgrade your plan [plans-and-pricing#1].",
       "citations": [
         "plans-and-pricing#1"
       ],
-      "tokens": 775,
-      "latency_s": 1.2529644660007762,
-      "raw_answer": "When a Free workspace reaches its monthly cap, new events are rejected with error code `BCN-4292` [plans-and-pricing#1]. You can either wait until the next calendar month or upgrade your workspace [plans-and-pricing#1].",
+      "tokens": 767,
+      "latency_s": 0.7929813939999804,
+      "raw_answer": "New events are rejected with error code `BCN-4292` [plans-and-pricing#1]. Your options are to wait until the next calendar month or upgrade your plan [plans-and-pricing#1].",
       "faithful": true,
-      "judge_reason": "Every claim in the answer is directly supported by the provided sources."
+      "judge_reason": "Every claim in the answer is directly supported by the provided sources.",
+      "judge_tokens": 724
     },
     {
       "id": "q19",
       "answerable": true,
       "abstained": false,
-      "facts_found": 0.5,
+      "facts_found": 1.0,
       "cites_relevant": true,
-      "correct": false,
-      "answer": "Events from last week are outside the 72-hour timestamp window and are rejected with BCN-1003. [troubleshooting#0]\n\nTo load them, use a backfill import, which support can enable for Team and Enterprise workspaces. [ingestion-api#3]",
+      "correct": true,
+      "answer": "Events more than 72 hours old are rejected with the error code `BCN-1003` [troubleshooting#0] [ingestion-api#3]. To load older historical data, you can use a backfill import, which support can enable for Team and Enterprise workspaces [ingestion-api#3].",
       "citations": [
         "troubleshooting#0",
         "ingestion-api#3"
       ],
-      "tokens": 2521,
-      "latency_s": 12.171365692000109,
-      "raw_answer": "Events from last week are outside the 72-hour timestamp window and are rejected with BCN-1003. [troubleshooting#0]\n\nTo load them, use a backfill import, which support can enable for Team and Enterprise workspaces. [ingestion-api#3]",
+      "tokens": 952,
+      "latency_s": 6.641462364999825,
+      "raw_answer": "Events more than 72 hours old are rejected with the error code `BCN-1003` [troubleshooting#0] [ingestion-api#3]. To load older historical data, you can use a backfill import, which support can enable for Team and Enterprise workspaces [ingestion-api#3].",
       "faithful": true,
-      "judge_reason": "The answer's claims about the 72-hour timestamp window and backfill imports are directly supported by troubleshooting#0 and ingestion-api#3 respectively."
+      "judge_reason": "Every claim in the answer is directly supported by the provided sources.",
+      "judge_tokens": 909
     },
     {
       "id": "q20",
@@ -355,10 +373,11 @@
       "answer": "I don't know based on the Beacon docs.",
       "citations": [],
       "tokens": 546,
-      "latency_s": 0.9585353570000734,
+      "latency_s": 0.8089229409997643,
       "raw_answer": "I don't know based on the Beacon docs.",
       "faithful": null,
-      "judge_reason": null
+      "judge_reason": null,
+      "judge_tokens": 0
     },
     {
       "id": "q21",
@@ -370,10 +389,11 @@
       "answer": "I don't know based on the Beacon docs.",
       "citations": [],
       "tokens": 547,
-      "latency_s": 0.8270938389996445,
+      "latency_s": 11.886724531000255,
       "raw_answer": "I don't know based on the Beacon docs.",
       "faithful": null,
-      "judge_reason": null
+      "judge_reason": null,
+      "judge_tokens": 0
     },
     {
       "id": "q22",
@@ -385,10 +405,11 @@
       "answer": "I don't know based on the Beacon docs.",
       "citations": [],
       "tokens": 593,
-      "latency_s": 0.6081907079997109,
+      "latency_s": 3.6888430749995678,
       "raw_answer": "I don't know based on the Beacon docs.",
       "faithful": null,
-      "judge_reason": null
+      "judge_reason": null,
+      "judge_tokens": 0
     },
     {
       "id": "q23",
@@ -400,10 +421,11 @@
       "answer": "I don't know based on the Beacon docs.",
       "citations": [],
       "tokens": 719,
-      "latency_s": 1.0326384569998481,
+      "latency_s": 0.48003952499948355,
       "raw_answer": "I don't know based on the Beacon docs.",
       "faithful": null,
-      "judge_reason": null
+      "judge_reason": null,
+      "judge_tokens": 0
     }
   ]
 }
