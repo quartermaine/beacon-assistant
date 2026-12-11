@@ -18,15 +18,16 @@ One branch and one pull request per feature.
 - [X] Answers: retrieve, prompt, call the LLM, keep only citations to the given sources, and "I don't know" when the sources don't answer
 - [X] Answer evals: facts, citations and abstention on the gold questions
 - [X] Tracing with Phoenix: retrieval, prompt and LLM call per question, for the app and the eval runs
-- [ ] LLM-judge faithfulness: a judge model scores each traced answer, shown next to its trace in Phoenix
+- [X] LLM-judge faithfulness: a judge model scores each traced answer, shown next to its trace in Phoenix
 
 ## 3. Ship (v1)
 
-- [ ] API: FastAPI `POST /chat`, with streaming
-- [ ] Docker: one `docker compose up` runs the API and Chroma; final README; repo goes public
+- [ ] Command line: `beacon ask "question"`; final README; repo goes public
 
 ## Next version (v2)
 
+- API: FastAPI `POST /chat`, with streaming
+- Docker: an image for the app, so one `docker compose up` runs everything
 - Conversations: follow-up questions and history
 - MCP: search as tools for AI hosts
 

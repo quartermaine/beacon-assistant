@@ -7,8 +7,9 @@ valid citation left is not grounded, so the assistant says it doesn't know inste
 
 import re
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
+from beacon.chunking import Chunk
 from beacon.config import Settings
 from beacon.llm import LLM, LLMResult
 from beacon.prompt import NO_ANSWER, build_prompt
@@ -37,6 +38,8 @@ class Answer(BaseModel):
     abstained: bool  # True when the answer is NO_ANSWER
     sources: list[str]  # ids of the chunks given to the model, best first
     raw: LLMResult  # the model's reply before the checks, with tokens and latency
+    chunks: list[Chunk] = Field(default_factory=list)  # the chunks given to the model
+    span_id: str | None = None  # the "answer" span in Phoenix, when tracing is on
 
 
 def find_citations(text: str) -> list[str]:
@@ -92,6 +95,8 @@ class Assistant:
         with TRACER.start_as_current_span("answer") as span:
             span.set_attribute(KIND, CHAIN)
             span.set_attribute(INPUT, question)
+            context = span.get_span_context()
+            span_id = format(context.span_id, "016x") if context.is_valid else None
 
             with TRACER.start_as_current_span("retrieve") as retrieve_span:
                 hits = self._retriever.search(question, k=self._k)
@@ -117,6 +122,8 @@ class Assistant:
                     abstained=True,
                     sources=sources,
                     raw=raw,
+                    chunks=chunks,
+                    span_id=span_id,
                 )
             span.set_attribute(OUTPUT, text)
             return Answer(
@@ -125,6 +132,8 @@ class Assistant:
                 abstained=False,
                 sources=sources,
                 raw=raw,
+                chunks=chunks,
+                span_id=span_id,
             )
 
 
