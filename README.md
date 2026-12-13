@@ -145,3 +145,7 @@ evals/               the latest eval results
 docs/                design and roadmap
 tests/               one test file per module
 ```
+
+## License
+
+[MIT](LICENSE). [`.claude/skills/pr/SKILL.md`](.claude/skills/pr/SKILL.md) is adapted from a CC BY-SA 4.0 original and keeps that license.
