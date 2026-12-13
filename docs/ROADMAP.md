@@ -22,14 +22,13 @@ One branch and one pull request per feature.
 
 ## 3. Ship (v1)
 
-- [ ] Command line: `beacon ask "question"`; final README; repo goes public
+- [X] Final README and design; repo goes public
 
 ## Next version (v2)
 
 - API: FastAPI `POST /chat`, with streaming
 - Docker: an image for the app, so one `docker compose up` runs everything
-- Conversations: follow-up questions and history
-- MCP: search as tools for AI hosts
+- Conversations: follow-up questions and history (gold data in `data/conversations.jsonl`)
 
 ## Future work
 
